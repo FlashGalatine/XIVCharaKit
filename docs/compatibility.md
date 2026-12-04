@@ -148,10 +148,17 @@ What this adds to the requirement above:
 
 ### TODO: watch the producers, then update the library
 
-None of this can be built before the producers ship builds for Evercold, which XIV Dye Tools records as releasing on 2027-02-23. The work, in order:
+None of this can be built before the producers ship builds for Evercold, which XIV Dye Tools records as releasing on 2027-02-23. The reading in step 1 can start sooner. The work, in order:
 
-1. **Watch all three producers.** From the Evercold release on, check each new Anamnesis, Ktisis and Brio release, and any prerelease or branch that adds Evercold support, by running the refresh in [AGENTS.md](../AGENTS.md#refresh-producer-compatibility-before-significant-changes). Record each producer separately: they may change at different times and in different ways, and one may keep writing the old shape after another has moved.
-2. **Read the files that give a customize color its meaning, not only the serializers.** These are already pinned in [the manifest](../fixtures/manifest.json):
+1. **Read the broadcast's notes when they are out.** This section rests on one frame. On 2026-12-04 no written notes for the broadcast could be found: no official digest on the Lodestone or the official forum, and no community summary. When they are published, and again when the Evercold patch notes are, look for anything on:
+   - which creator steps take a free color, whether any limit by clan remains, and when the change ships;
+   - how an existing character's colors carry over, and whether saved appearance data from before the change still loads;
+   - new clans, genders, faces or customize options, which would add values this library has to recognize;
+   - equipment slots, dye channels, facewear and weapons, which this library also reads.
+
+   Add what the notes establish to this section, dated. It is the developer's statement about the game: it says what to expect from the producers and does not replace steps 2 to 4. XIV Dye Tools carries the same reminder in its note (step 6).
+2. **Watch all three producers.** From the Evercold release on, check each new Anamnesis, Ktisis and Brio release, and any prerelease or branch that adds Evercold support, by running the refresh in [AGENTS.md](../AGENTS.md#refresh-producer-compatibility-before-significant-changes). Record each producer separately: they may change at different times and in different ways, and one may keep writing the old shape after another has moved.
+3. **Read the files that give a customize color its meaning, not only the serializers.** These are already pinned in [the manifest](../fixtures/manifest.json):
 
    | Producer | Serializer | Where a customize color is defined or edited |
    | --- | --- | --- |
@@ -160,7 +167,7 @@ None of this can be built before the producers ship builds for Evercold, which X
    | Brio | `Brio/Files/AnamnesisCharaFile.cs` | `Brio/Game/Actor/Appearance/ActorCustomize.cs`, `Brio/Game/Actor/Appearance/ActorEnums.cs`, `Brio/Game/Actor/Interop/BrioHuman.cs`, `Brio/Files/Converters/VectorConverters.cs` |
 
    A producer may add new files for the new colors. Pin any file a conclusion rests on.
-3. **Establish for each producer, from source first and then from real exports:**
+4. **Establish for each producer, from source first and then from real exports:**
    - the field names for a free color, and for the steps that are new;
    - whether the one-byte indices are still written, and what they hold once a free color is set;
    - the encoding (a hex string, three bytes, or floats), the component range and color space, and whether there is an alpha component. Appearance resolution converts today's extended vectors with a gamma of 2, which may not hold for a new field;
@@ -168,5 +175,5 @@ None of this can be built before the producers ship builds for Evercold, which X
    - whether the lip-color bit of `Mouth` and the mirror bit of `FacePaint` survive;
    - any version marker that tells an Evercold file from an older one;
    - whether a limit by clan or gender still applies to any color.
-4. **Then change the library in one piece,** as the last rule in AGENTS.md requires. The code that assumes a one-byte index, a fixed set of slots or a palette chosen by clan and gender is: `BYTE_FIELDS` and `COLOR_FIELDS` (`field-spec.ts`); `CharaInspection.appearance` (`types.ts`); `AppearanceSlot`, `AppearanceSlotInspection` and the required `AppearanceOptions.palettes` (`appearance/types.ts`); the slot definitions, index ranges, grid address and the tribe-and-gender check for skin and hair (`appearance/resolve.ts`); and the palette lengths (`palettes/layout.ts`). Several of these are public types, and a consumer that matches on them exhaustively breaks when they widen, so decide the package version and the appearance policy version together with the change.
-5. **Coordinate with XIV Dye Tools.** It pins this package to an exact version and maps the eight slots in a fixed order. Its side of the change is recorded in the note `docs/research/2026-12-04-evercold-color-picker/README.md` in its repository.
+5. **Then change the library in one piece,** as the last rule in AGENTS.md requires. The code that assumes a one-byte index, a fixed set of slots or a palette chosen by clan and gender is: `BYTE_FIELDS` and `COLOR_FIELDS` (`field-spec.ts`); `CharaInspection.appearance` (`types.ts`); `AppearanceSlot`, `AppearanceSlotInspection` and the required `AppearanceOptions.palettes` (`appearance/types.ts`); the slot definitions, index ranges, grid address and the tribe-and-gender check for skin and hair (`appearance/resolve.ts`); and the palette lengths (`palettes/layout.ts`). Several of these are public types, and a consumer that matches on them exhaustively breaks when they widen, so decide the package version and the appearance policy version together with the change.
+6. **Coordinate with XIV Dye Tools.** It pins this package to an exact version and maps the eight slots in a fixed order. Its side of the change is recorded in the note `docs/research/2026-12-04-evercold-color-picker/README.md` in its repository.
