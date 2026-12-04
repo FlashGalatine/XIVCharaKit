@@ -119,6 +119,7 @@ These are aggregate compatibility observations, not independently reviewed expec
 - Real producer-generated fixtures with explicit redistribution rights and independently reviewed complete expectations. See the [fixture validation checklist](producer-fixture-validation.md) for supported export modes and review requirements; purely equipment-only producer exports are not required.
 - Broader independent visual/producer swatch expectations; real-source regeneration now matches the baseline exactly. See [appearance validation](security/appearance-validation.md) for implemented Tasks 3–4 and corpus observations.
 - Additional browser engines/runtime versions beyond the [installed-package and demo matrix](security/distribution-validation.md). Chromium, module Web Worker, Node/Node Worker and local workerd now pass the pinned smoke cases; this does not establish exhaustive platform/version compatibility.
+- Evercold free-color formats. This waits on the game's release and on the first Anamnesis, Ktisis and Brio builds for it; the [follow-up below](#evercold-color-picker-follow-up) lists what to watch and what to establish.
 
 Release rights are no longer a pending gate: npm publishing is configured and the betas are published (see the [runbook](npm-publication-readiness.md)), and the maintainer elected to ship the bundled appearance palettes on 2026-10-21, as recorded in the [data review](data-redistribution-review.md#recorded-release-decision). Original code and original synthetic fixtures follow MIT, approved producer exports retain recorded permission, and dye names use optional API lookup. Separate game-derived rights notices remain applicable.
 
@@ -130,3 +131,42 @@ On 2026-10-21 the maintainer identified free color pickers for eyes, hair and sk
 - Review actual Anamnesis, Ktisis and Brio exports when available. Establish new field names, color encoding/ranges, presence and activation rules, and precedence when both indices and direct colors exist; do not assume the current extended-color fields are the new format.
 - Add permissioned producer fixtures for eye, hair and skin free colors, including mixed legacy/new fields, and verify swatches against producer controls before claiming support.
 - Keep stored values distinguishable from interpretation. Existing extended-color handling is useful infrastructure, but unknown future values must not be forced onto the nearest palette entry or given invented semantics.
+
+### What the 2026-12-04 broadcast showed
+
+A Letter from the Producer LIVE on 2026-12-04 showed the reworked character creator on its Skin Color step, and the maintainer supplied one frame of it. A frame shows the game's interface only. No game build, producer source or export has been examined for this, and nothing in this section is verified support.
+
+- **The picker is HSB with a hex field.** A hue ring surrounds a saturation/brightness square, with H, S and B sliders (238, 35 and 74 in the frame), each carrying an `ORIGIN` marker. A `#` field holds a six-digit hex code (`7b7dbd`) and has two small buttons beside it. `ORIGIN` and `NEW` chips give RGB readouts (189, 149, 123 and 123, 125, 189).
+- **The chosen skin is a blue-violet.** Neither readout is an exact entry in today's skin palettes as XIV Dye Tools holds them (6,144 entries across 32 clan-and-gender palettes). The `ORIGIN` color is about 2 RGB units from the nearest entry, so this frame does not tie it to a palette index; the new color is about 13 units from the nearest, which is a Hrothgar color.
+- **The step list is longer than today's customize block.** It reads: body, face, jaw, skin color, hairstyle, hair color, eyes, eye color, eyelash color, eyebrows, eyebrow color, nose, mouth, lips, lip line, other features, tattoo, tattoo color, face paint 1, face paint 2, face paint 3, voice.
+
+What this adds to the requirement above:
+
+- **The scope may be wider than eyes, hair and skin.** Eyelash color, eyebrow color, lip line and a second and third face paint have no field in the [matrix](#field-and-presence-matrix) and no `AppearanceSlot`. Only the skin step was shown with the picker open, so which other steps use it is unknown.
+- **A picked color does not fit the stored index.** A six-digit hex code is a full RGB value, and the customize colors this library reads (`Skintone`, `HairTone`, `Highlights`, `REyeColor`, `LEyeColor`, `LimbalEyes`, `LipsToneFurPattern`, `FacePaintColor`) are one byte each. How the game will store the value is unknown, and so is whether any limit by clan remains.
+- **`ORIGIN` implies that an existing color carries over.** Whether a character's current palette choice becomes a stored RGB value, and what an index in an older file means afterwards, is unknown.
+
+### TODO: watch the producers, then update the library
+
+None of this can be built before the producers ship builds for Evercold, which XIV Dye Tools records as releasing on 2027-02-23. The work, in order:
+
+1. **Watch all three producers.** From the Evercold release on, check each new Anamnesis, Ktisis and Brio release, and any prerelease or branch that adds Evercold support, by running the refresh in [AGENTS.md](../AGENTS.md#refresh-producer-compatibility-before-significant-changes). Record each producer separately: they may change at different times and in different ways, and one may keep writing the old shape after another has moved.
+2. **Read the files that give a customize color its meaning, not only the serializers.** These are already pinned in [the manifest](../fixtures/manifest.json):
+
+   | Producer | Serializer | Where a customize color is defined or edited |
+   | --- | --- | --- |
+   | Anamnesis | `Anamnesis/Files/CharacterFile.cs` | `Anamnesis/Memory/ActorCustomizeMemory.cs`, `Anamnesis/Memory/ExtendedAppearanceMemory.cs`, and the vector and color converters under `Anamnesis/Serialization/Converters/` |
+   | Ktisis | `Ktisis/Data/Files/CharaFile.cs` | `Ktisis/Structs/Characters/CustomizeContainer.cs`, `Ktisis/Editor/Characters/EntityCharaConverter.cs`, `Ktisis/Interface/Components/Chara/CustomizeEditorTab.cs` |
+   | Brio | `Brio/Files/AnamnesisCharaFile.cs` | `Brio/Game/Actor/Appearance/ActorCustomize.cs`, `Brio/Game/Actor/Appearance/ActorEnums.cs`, `Brio/Game/Actor/Interop/BrioHuman.cs`, `Brio/Files/Converters/VectorConverters.cs` |
+
+   A producer may add new files for the new colors. Pin any file a conclusion rests on.
+3. **Establish for each producer, from source first and then from real exports:**
+   - the field names for a free color, and for the steps that are new;
+   - whether the one-byte indices are still written, and what they hold once a free color is set;
+   - the encoding (a hex string, three bytes, or floats), the component range and color space, and whether there is an alpha component. Appearance resolution converts today's extended vectors with a gamma of 2, which may not hold for a new field;
+   - which value wins when a file holds both an index and a direct color;
+   - whether the lip-color bit of `Mouth` and the mirror bit of `FacePaint` survive;
+   - any version marker that tells an Evercold file from an older one;
+   - whether a limit by clan or gender still applies to any color.
+4. **Then change the library in one piece,** as the last rule in AGENTS.md requires. The code that assumes a one-byte index, a fixed set of slots or a palette chosen by clan and gender is: `BYTE_FIELDS` and `COLOR_FIELDS` (`field-spec.ts`); `CharaInspection.appearance` (`types.ts`); `AppearanceSlot`, `AppearanceSlotInspection` and the required `AppearanceOptions.palettes` (`appearance/types.ts`); the slot definitions, index ranges, grid address and the tribe-and-gender check for skin and hair (`appearance/resolve.ts`); and the palette lengths (`palettes/layout.ts`). Several of these are public types, and a consumer that matches on them exhaustively breaks when they widen, so decide the package version and the appearance policy version together with the change.
+5. **Coordinate with XIV Dye Tools.** It pins this package to an exact version and maps the eight slots in a fixed order. Its side of the change is recorded in the note `docs/research/2026-12-04-evercold-color-picker/README.md` in its repository.
