@@ -142,15 +142,53 @@ A Letter from the Producer LIVE on 2026-12-04 showed the reworked character crea
 
 What this adds to the requirement above:
 
-- **The scope may be wider than eyes, hair and skin.** Eyelash color, eyebrow color, lip line and a second and third face paint have no field in the [matrix](#field-and-presence-matrix) and no `AppearanceSlot`. Only the skin step was shown with the picker open, so which other steps use it is unknown.
+- **The scope may be wider than eyes, hair and skin.** Eyelash color, eyebrow color, lip line and a second and third face paint have no field in the [matrix](#field-and-presence-matrix) and no `AppearanceSlot`. Only the skin step was shown with the picker open, so the frame does not say which other steps use it. The broadcast's captions, read on 2026-12-05, name several ([below](#what-the-broadcasts-captions-add-read-2026-12-05)).
 - **A picked color does not fit the stored index.** A six-digit hex code is a full RGB value, and the customize colors this library reads (`Skintone`, `HairTone`, `Highlights`, `REyeColor`, `LEyeColor`, `LimbalEyes`, `LipsToneFurPattern`, `FacePaintColor`) are one byte each. How the game will store the value is unknown, and so is whether any limit by clan remains.
 - **`ORIGIN` implies that an existing color carries over.** Whether a character's current palette choice becomes a stored RGB value, and what an index in an older file means afterwards, is unknown.
+
+### What the broadcast's captions add (read 2026-12-05)
+
+On 2026-12-05 the maintainer supplied a caption file for the same broadcast, Letter from the Producer LIVE Part 94. It is machine speech recognition of the Japanese audio with the interpreter's English run into it, so words are misrecognized and some passages cannot be read. It is not the written notes that step 1 below asks for, and it is not committed. The file was read in full, each statement was re-checked against the captions, and the result was compared with the fields this library reads. XIV Dye Tools keeps the full record, with a caption timestamp and a confidence for each statement, in `docs/research/2026-12-04-evercold-color-picker/2026-12-05-broadcast-captions.md` in its repository.
+
+Like the frame, this is the developer's statement about the game's interface. The captions say nothing on how a value is stored, and nothing in this subsection is verified support. They call the release 8.0 and give no release date for it. The name "Evercold" is captioned once, misrecognized as エヴーコールド (240:28), for a 7-inch single from the merchandise segment (223:39 to 223:46); エバーコール at 55:43, during a hair demonstration, may be the name too. Nothing in the captions says that Evercold is 8.0. That link, and the date 2027-02-23, are XIV Dye Tools' record.
+
+What was said about each creator step, beside what this library reads today:
+
+| Creator step | What the captions say | Nearest in this library today |
+| --- | --- | --- |
+| Skin color | A free picker, and the earlier palette mode stays. The palette, the skin palette by context, looks different but its contents are unchanged: its old display did not show the correct colors and was re-matched. | `Skintone`, `SkinColor`, slot `skin` |
+| Hair color | The picker and the palette mode both. For Hrothgar, read through heavy garbling, the fur color "finally" supports the picker. | `HairTone`, `HairColor`, slot `hair` |
+| Hair highlights | Adjusted finely in demonstrations. Picker or palette is never stated. | `Highlights`, `HairHighlight`, `EnableHighlights`, slot `highlights` |
+| Eye color | The picker. It shows a color code that can be copied and pasted; the code's format is not given. The two eyes can differ. | `REyeColor`, `LEyeColor`, `LeftEyeColor`, `RightEyeColor`, slots `leftEye` and `rightEye` |
+| Eyes | New: a pupil size with a limit that depends on race, and one strength for the eye highlight that applies to both eyes. | `Eyes`, whose high bit (0x80) Ktisis and Brio read as a small-iris switch, as Anamnesis does for values above 128 (the library reads the raw byte and masks nothing) |
+| Eyelash color | New, and not on the picker: the color is chosen from a set. While a "same as hair color" switch is on, the choice has no effect. | none |
+| Eyebrow color | A color whose name is cut off in the captions is said to come "from the palette too". That it means eyebrow color is likely, not certain. The frame's step list has an eyebrow color step either way. | none; `Eyebrows` is a shape |
+| Lip color | The picker. New beside it: a color intensity, a gloss from matte to shiny, and a lip line that changes the edge of the lip color very slightly. | `LipsToneFurPattern`, `MouthColor`, the lip bit of `Mouth`, slot `lip` |
+| Face paint 1 to 3 | Three can be worn at once, each with its own pattern and color and apparently its own intensity. Picker or palette is not stated. In 8.0, makeup options sit inside the face paint items. A category of its own is hoped for later, "not 8.1, somewhat further ahead" in the speaker's guess, and whether it belongs to the creator is undecided. | `FacePaint` with its mirror bit, `FacePaintColor`, slot `facePaint` |
+| Ear ornament color | Can be chosen for a race captioned 見手 (almost certainly Miqo'te) and for Elezen. "Each race" gets what is captioned カラータイ, probably color support, on small details like it. Picker or palette is not stated. | Possibly `LimbalEyes`, slot `limbal`: XIV Dye Tools' glossary records today's tattoo-color palette as the Ear Clasp Color of Wildwood Elezen and female Keepers of the Moon. Whether this is that feature is not established. |
+| Tattoo color, limbal ring | Not stated. | `LimbalEyes`, `LimbalRingColor`, slot `limbal` |
+
+Other statements that bear on this library:
+
+- **The picker has limits.** Very bright whites and extreme blacks are restricted for shader reasons. No threshold is given.
+- **The picker lifts the limit by race.** Colors that could not be made "for each race and so on" can now be made. Whether the palette mode is still per clan and gender is not stated.
+- **A benchmark comes first.** A benchmark that contains the 8.0 creator is released on 2026-12-07 at 17:00 JST, and part of its character creation has known bugs. A player on PC can save their current character-creation data and load it into the benchmark. The format of that data is not stated, and whether it has anything in common with a `.chara` file is unknown. Nothing here says a `.chara` file loads in the benchmark, or that this library can read what the benchmark saves.
+- **Gear in 8.0 gets per-part options** in the same menu as the visor toggle: an option hides a part or changes its shape or size. Where an option's state is stored is not stated. From each equipment record this library reads a model and two dyes and nothing else.
+- **Patch 8.1 adds contact lenses** in a slot of their own, "separate from face accessories" (nearest today: `Glasses`), **and switches for some racial features,** with Au Ra horns chosen independently of the face (nearest today: `FacialFeatures` and `Head`).
+- **Not stated:** any new race, clan or gender, and any change to dyes or dye channels. Weapons are not mentioned; the shield that one gear option hides (194:03) is part of that piece.
+
+What this changes in the section:
+
+- **The scope is wider than eyes, hair and skin.** Lip color is on the picker, and the picker is said to be in "various places". The fixtures the requirement asks for should cover every step a producer turns out to write as a free color, not only those three.
+- **Palettes are not only a legacy concern.** The requirement's first bullet stands as written. The palette mode stays in the creator for skin and hair, and eyelash color is chosen from a set. None of that says whether an export will store an index.
+- **A question about the bundled palettes.** The creator and shader tables come from a 7.57 `human.cmp`. The captions say the 8.0 creator re-matched how a palette is displayed, by context the skin palette. Whether the bundled creator table matches what the 8.0 creator shows in palette mode is open, and it bears on the swatch expectations among the [pending gates](#pending-compatibility-gates). It can be checked by hand in the benchmark. Because that build has known bugs, a mismatch seen there is not by itself evidence about the release.
+- **More color-bearing steps than slots.** Eyelash color and the colors of face paints 2 and 3 have no `AppearanceSlot`. Ear ornament color has none of its own, unless it is today's ear clasp color in `LimbalEyes`. Whether any of them becomes a stored field is unknown.
 
 ### TODO: watch the producers, then update the library
 
 None of this can be built before the producers ship builds for Evercold, which XIV Dye Tools records as releasing on 2027-02-23. The reading in step 1 can start sooner. The work, in order:
 
-1. **Read the broadcast's notes when they are out.** This section rests on one frame. On 2026-12-04 no written notes for the broadcast could be found: no official digest on the Lodestone or the official forum, and no community summary. When they are published, and again when the Evercold patch notes are, look for anything on:
+1. **Read the broadcast's notes when they are out.** This section rests on one frame and, since 2026-12-05, on machine captions of the broadcast ([above](#what-the-broadcasts-captions-add-read-2026-12-05)). On 2026-12-04 no written notes for the broadcast could be found: no official digest on the Lodestone or the official forum, and no community summary. The captions do not replace them. When the notes are published, check the captions' statements against them. From 2026-12-07, read the notice that comes with the benchmark for its known character-creation bugs. Then, and again when the Evercold patch notes are out, look for anything on:
    - which creator steps take a free color, whether any limit by clan remains, and when the change ships;
    - how an existing character's colors carry over, and whether saved appearance data from before the change still loads;
    - new clans, genders, faces or customize options, which would add values this library has to recognize;
@@ -174,6 +212,10 @@ None of this can be built before the producers ship builds for Evercold, which X
    - which value wins when a file holds both an index and a direct color;
    - whether the lip-color bit of `Mouth` and the mirror bit of `FacePaint` survive;
    - any version marker that tells an Evercold file from an older one;
-   - whether a limit by clan or gender still applies to any color.
+   - whether a limit by clan or gender still applies to any color;
+   - what each step the captions name stores, if anything (added 2026-12-05; these are questions, not predictions): eyelash color and its same-as-hair switch; eyebrow color; the color and intensity of each of three face paints, and whether `FacePaint` and `FacePaintColor` keep their meaning for the first; lip intensity (whether it is the alpha of `MouthColor` or a new field), lip gloss and the lip line; pupil size and the eye-highlight strength, and whether the small-iris switch that Anamnesis, Ktisis and Brio read in the high bit of `Eyes` survives or is replaced by the pupil size; ear ornament color, and whether it is the ear clasp color that `LimbalEyes` holds today; and Hrothgar fur color, with whether the fur-pattern reading of `LipsToneFurPattern` changes;
+   - whether a value outside the creator's restricted range (very bright whites, extreme blacks) can be written;
+   - whether the state of a per-part gear option is written to a file at all;
+   - from patch 8.1: where a contact lens is stored and whether `Glasses` keeps its meaning, and where the racial feature switches and Au Ra horns are stored and whether `FacialFeatures` or `Head` change meaning.
 5. **Then change the library in one piece,** as the last rule in AGENTS.md requires. The code that assumes a one-byte index, a fixed set of slots or a palette chosen by clan and gender is: `BYTE_FIELDS` and `COLOR_FIELDS` (`field-spec.ts`); `CharaInspection.appearance` (`types.ts`); `AppearanceSlot`, `AppearanceSlotInspection` and the required `AppearanceOptions.palettes` (`appearance/types.ts`); the slot definitions, index ranges, grid address and the tribe-and-gender check for skin and hair (`appearance/resolve.ts`); and the palette lengths (`palettes/layout.ts`). Several of these are public types, and a consumer that matches on them exhaustively breaks when they widen, so decide the package version and the appearance policy version together with the change.
-6. **Coordinate with XIV Dye Tools.** It pins this package to an exact version and maps the eight slots in a fixed order. Its side of the change is recorded in the note `docs/research/2026-12-04-evercold-color-picker/README.md` in its repository.
+6. **Coordinate with XIV Dye Tools.** It pins this package to an exact version and maps the eight slots in a fixed order. Its side of the change is recorded in the note `docs/research/2026-12-04-evercold-color-picker/README.md` in its repository, and its reading of the broadcast's captions in `2026-12-05-broadcast-captions.md` beside that note. The captions name color-bearing steps beyond the eight slots, so a slot added here reaches its fixed list as well.
