@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0-beta.4 — 2026-10-24 (prepared; not published)
+## 0.1.0-beta.4 — 2026-10-25
 
 Changes since the published `0.1.0-beta.3`. `AppearancePolicy.version` is now the literal `'1.1.0'`: `'1.0.0'` is no longer a member of the type, so code that compares or switches on `'1.0.0'` stops compiling. `AppearanceReason` gains `lipDisabled`, which an exhaustive switch must handle.
 
