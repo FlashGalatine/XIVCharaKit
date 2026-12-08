@@ -1,6 +1,6 @@
 # Distribution and runtime validation
 
-Task 8 extends the installed-tarball harness rather than relying on workspace source imports. The local baseline is Windows x64, Node 22.21.0, pnpm 10.27.0, Playwright 1.64.1/Chromium, Wrangler 4.151.2 and workerd 1.20261019.1. The Worker compatibility date is pinned to 2026-10-19, supported by that workerd binary. These are bounded smoke checks, not exhaustive runtime or security guarantees.
+Task 8 extends the installed-tarball harness rather than relying on workspace source imports. The local baseline is Windows x64, Node 22.21.0, pnpm 10.27.0, Playwright 1.64.1/Chromium, Wrangler 4.171.1 and workerd 1.20261203.1 (Wrangler 4.151.2 and workerd 1.20261019.1 until 2026-12-08). The Worker compatibility date is pinned to 2026-10-19, supported by both workerd binaries. On 2026-12-08 the installed-package gate and its five runtime probes (`pnpm test:package`) and the Cloudflare serving checks (`pnpm test:demo:cloudflare`) passed locally on the new pin; the results recorded below were gathered on the earlier one. These are bounded smoke checks, not exhaustive runtime or security guarantees.
 
 ## Installed consumers
 
