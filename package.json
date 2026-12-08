@@ -21,8 +21,7 @@
     "benchmark": "tsx scripts/benchmark-reader.ts",
     "test:package": "pnpm build && pnpm --dir packages/chara pack --pack-destination ../../.superpowers/package-smoke && tsx scripts/test-package.ts",
     "verify-fixtures": "tsx scripts/verify-fixtures.ts",
-    "verify-palettes": "tsx scripts/verify-palettes.ts",
-    "check:undici-override": "tsx scripts/check-undici-override.ts"
+    "verify-palettes": "tsx scripts/verify-palettes.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",
@@ -32,6 +31,6 @@
     "tsx": "4.23.15",
     "typescript": "7.0.2",
     "vitest": "5.0.5",
-    "wrangler": "4.151.2"
+    "wrangler": "4.171.1"
   }
 }
