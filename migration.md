@@ -1,8 +1,8 @@
 # XIV Dye Tools consumer migration
 
-The standalone package and reference demo are implemented here. Migrating XIV Dye Tools applications remains a separately authorized follow-up; no existing application is changed by this repository's implementation.
+The standalone package and reference demo are implemented here. XIV Dye Tools adopted the library on 2026-10-26, in its own repository; the sections below are the migration brief written before that work.
 
-The [XIV Dye Tools integration implementation plan](docs/superpowers/plans/2026-10-22-xivdyetools-integration.md) is a draft grounded in the target's sources reviewed on 2026-10-22. It covers a shared core adapter, host-backed palettes, browser worker/session integration, bot consumers, compatibility gates and release validation. API-worker transport replacement and broader XIVAPI offloading remain separate follow-ups.
+The [XIV Dye Tools integration implementation plan](docs/superpowers/plans/2026-10-22-xivdyetools-integration.md), grounded in the target's sources reviewed from 2026-10-22, records the outcome and links the target's pull requests and compatibility register. It covers a shared core adapter, host-backed palettes, browser worker/session integration, bot consumers, compatibility gates and release validation. API-worker transport replacement and broader XIVAPI offloading remain separate follow-ups.
 
 ## Recommended integration boundary
 
@@ -10,11 +10,11 @@ Use XIVCharaKit for bounded reading, typed inspection and appearance interpretat
 
 The library's richer partial-file and unresolved-state behavior is not a drop-in replacement for the old host model. The plan records intentional differences, including inactive lip alpha and missing shader evidence, and gates existing producer aliases before consumer adoption. Future eye/hair/skin free colors require actual game/producer format evidence rather than assuming current extended fields will represent them.
 
-The legacy `Helion` → `Helions` compatibility fix is implemented and regression-tested in `0.1.0-beta.3`, published on 2026-10-22, and is part of every later release. Beta.2 lacks it; consumer adoption still requires verifying the published artifact of the target version (beta.4). The integration plan retains this release gate.
+The legacy `Helion` → `Helions` compatibility fix is implemented and regression-tested in `0.1.0-beta.3`, published on 2026-10-22, and is part of every later release. Beta.2 lacks it. The adopted version, beta.4, includes it.
 
 ## Try a local artifact
 
-`xivcharakit@0.1.0-beta.2` is published; its registry integrity and trusted-publisher provenance were verified on 2026-10-22. The integration target is exactly `xivcharakit@0.1.0-beta.4` (decided 2026-10-24; prepared, not yet published) once it is published and its registry artifact and provenance are verified; it includes the beta.3 alias fix. Do not install a moving dist-tag for a reproducible migration. XIV Dye Tools' existing 24-hour release-age policy still applies. Beta.4 moves the appearance policy to `1.1.0`: it reads the lip-color bit of `Mouth` and the mirror bit of `FacePaint`, so on the committed real exports it reports the lip as inactive (`lipDisabled`) where beta.3 reported a palette lip for three of the four (both Anamnesis files and the Ktisis file); it also swaps eye colors when only one crossed match is visible, and its default read budget is 16 MiB. The comparison with the host's own results is classified against these beta.4 behaviors.
+The integration target was exactly `xivcharakit@0.1.0-beta.4` (decided 2026-10-24), published on 2026-10-25; the [publication runbook](docs/npm-publication-readiness.md) records its registry checks. It includes the beta.3 alias fix. Do not install a moving dist-tag for a reproducible migration. XIV Dye Tools' existing 24-hour release-age policy still applies. Beta.4 moves the appearance policy to `1.1.0`: it reads the lip-color bit of `Mouth` and the mirror bit of `FacePaint`, so on the committed real exports it reports the lip as inactive (`lipDisabled`) where beta.3 reported a palette lip for three of the four (both Anamnesis files and the Ktisis file); it also swaps eye colors when only one crossed match is visible, and its default read budget is 16 MiB. The comparison with the host's own results is classified against these beta.4 behaviors.
 
 For local development, run `pnpm test:package` to build and validate `.superpowers/package-smoke/xivcharakit-0.1.0-beta.4.tgz`. A fresh local consumer can install that tarball with `pnpm add <absolute-tarball-path>`. The artifact name follows the committed library version; a local tarball is not a replacement for reviewing the registry dependency used in the target's release.
 

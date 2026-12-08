@@ -20,7 +20,7 @@ This is a source comparison, not new testing of these producer binaries or expor
 
 Beta.3, published on 2026-10-22, accepts the exact tribe spelling `Helion` as an alias for canonical `Helions` (tribe ID 13), preserving `raw: "Helion"` and the original document. Canonical race becomes Hrothgar, so existing skin/hair palettes and fur-pattern interpretation work through the normalized tribe. Canonical `Helions`, numeric tribe IDs and case-sensitive unknown-value handling are unchanged.
 
-This alias preserves a legacy spelling already supported by XIV Dye Tools; it does not claim that the latest producers export it or introduce a new `.chara` revision. Published `0.1.0-beta.2` does not contain the fix; `0.1.0-beta.3`, published on 2026-10-22, does. Verify the published artifact of the target version (beta.4, which includes the fix) before adopting that exact version in XIV Dye Tools.
+This alias preserves a legacy spelling already supported by XIV Dye Tools; it does not claim that the latest producers export it or introduce a new `.chara` revision. Published `0.1.0-beta.2` does not contain the fix; `0.1.0-beta.3`, published on 2026-10-22, does. XIV Dye Tools adopted beta.4, which includes the fix, on 2026-10-26 (see the [integration plan](superpowers/plans/2026-10-22-xivdyetools-integration.md)).
 
 ## Appearance semantics reviewed in source (2026-10-23)
 
